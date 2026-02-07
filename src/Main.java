@@ -1,4 +1,6 @@
 
+
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -7,6 +9,8 @@ import java.util.Scanner;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     static List<Medico> listaMedicos=new ArrayList<Medico>();
+        static List<Paciente> listaPacientes = new ArrayList<>();
+        static List<Cita> listaCitas = new ArrayList<>();
 
     public static void main(String[] args) {
         String USUARIO_DEFAULT="CesarIvan";
@@ -84,11 +88,53 @@ public class Main {
     }
 
     static void darAltaPaciente() {
-        System.out.println("Dar de alta paciente");
+        Scanner entrada=new Scanner(System.in);
+        System.out.println("------------Dar de alta paciente----------");
+        Paciente paciente =new Paciente();
+        System.out.println("Nombre:");
+        paciente.nombre = entrada.nextLine();
+        System.out.println("Edad:");
+        paciente.edad = entrada.nextLine();
+        entrada.nextLine();
+        System.out.println("-----Tipo-----:");
+        paciente.tipo = entrada.nextLine();
+        listaPacientes.add(paciente);
     }
 
-    static void crearCita(){
-        System.out.println("Crear cita");
+    static void crearCita() {
+        Scanner entrada = new Scanner(System.in);
+        System.out.println("-----Crear cita-----");
+
+        if (listaMedicos.isEmpty() || listaPacientes.isEmpty()) {
+            System.out.println("Debe haber al menos un medico y un paciente registrados.");
+            return;
+        }
+
+        System.out.println("Seleccione el indice del medico:");
+        for (int i = 0; i <listaMedicos.size(); i++) {
+            System.out.println(i + ". " + listaMedicos.get(i).nombre + " - " + listaMedicos.get(i).especialidad);
+        }
+        int indiceMedico = entrada.nextInt();
+
+        System.out.println("Seleccione el indice del paciente:");
+        for (int i = 0; i< listaPacientes.size(); i++) {
+            System.out.println(i + " . " + listaPacientes.get(i).nombre + " - " + listaPacientes.get(i).tipo);
+        }
+        int indicePaciente = entrada.nextInt();
+        entrada.nextLine();
+
+        System.out.println("Fecha de la cita (dd/mm/aaaa:");
+        String fecha = entrada.nextLine();
+        System.out.println("Hora de la cita (hh:mm):");
+        String hora = entrada.nextLine();
+
+        Cita cita = new Cita();
+        cita.doctor = listaMedicos.get(indiceMedico);
+        cita.paciente = listaPacientes.get(indicePaciente);
+        cita.fecha = fecha;
+        cita.hora= hora;
+
+        listaCitas.add(cita);
     }
 
     static void mostrarMedicos() {
@@ -101,11 +147,26 @@ public class Main {
     }
 
     static void mostrarPaciente() {
-        System.out.println("Mostrar paciente");
+        System.out.println("----------Mostrar paciente----------");
+        for (Paciente paciente : listaPacientes) {
+            System.out.println("Nombre: " + paciente.nombre);
+            System.out.println("Edad: " + paciente.edad);
+            System.out.println("Tipo: " + paciente.tipo);
+            System.out.println("----------------------");
+        }
     }
 
     static void mostrarCita() {
-        System.out.println("Mostrar cita");
+        System.out.println("----------Mostrar cita----------");
+        for (Cita cita : listaCitas) {
+            System.out.println("Doctor: " + cita.doctor.nombre + "(" + cita.doctor.especialidad + ")");
+            System.out.println("Paciente: " + cita.paciente.nombre + "(" + cita.paciente.tipo + ")");
+            System.out.println("Fecha: " + cita.fecha);
+            System.out.println("Hora: " + cita.hora);
+            System.out.println("---------------------------");
+
+        }
+
     }
 }
 
